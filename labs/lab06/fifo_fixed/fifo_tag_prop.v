@@ -13,7 +13,7 @@ m_no_overflow:  assume property (@(posedge clk)
                   push && count == 4'd8 |-> pop);
 
 wire       tag;     // free variable: the push we follow
-reg        tagged;  // the followed word is in the FIFO
+reg        follow;  // the followed word is in the FIFO
 reg  [7:0] word;    // the followed word
 
 // tag rises only on a push into an empty FIFO, and at most once.
@@ -23,17 +23,17 @@ m_tag_once: assume property (@(posedge clk)
               tag |=> always !tag);
 
 always @(posedge clk)
-  if (rst)      tagged <= 1'b0;
-  else if (tag) begin tagged <= 1'b1; word <= din; end
-  else if (pop) tagged <= 1'b0;      // the next pop delivers it
+  if (rst)      follow <= 1'b0;
+  else if (tag) begin follow <= 1'b1; word <= din; end
+  else if (pop) follow <= 1'b0;      // the next pop delivers it
 
 // Requirement: a word pushed into an empty FIFO is the next word
 // popped. Expected: PROVEN.
 a_first: assert property (@(posedge clk)
-           tagged && pop |-> dout == word);
+           follow && pop |-> dout == word);
 
 // Cover the precondition: a run that follows a word to its pop exists.
-c_tag: cover property (@(posedge clk) tagged && pop);
+c_tag: cover property (@(posedge clk) follow && pop);
 
 endmodule
 
