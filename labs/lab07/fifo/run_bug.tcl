@@ -1,6 +1,5 @@
-# BMC finds a bug: a_vld on the BUGGY fifo of lab 6 (fifo_bug.v).
-# Run from this directory: the checker is the one of lab 6, example 1.
-analyze -sv09 fifo_bug.v ../../lab06/fifo/fifo_prop_free.v
+# BMC finds a bug: a_vld on the BUGGY fifo of lab 6, example 1.
+analyze -sv09 fifo_bug.v fifo_bug_prop.v
 elaborate -top fifo
 reset rst
 clock clk
