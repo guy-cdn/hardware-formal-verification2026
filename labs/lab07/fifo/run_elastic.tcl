@@ -6,7 +6,7 @@ reset rst
 clock clk
 
 # 32 + 31 pushes are needed, one per cycle, so the length is 64.
-# All Trace Attempts, from 1 to 64: about 15 seconds.
+# All Trace Attempts, from 1 to 64: about 15 to 30 seconds.
 prove -property {*c_wrapped} -engine B -verbosity 11 -orchestration off
 
 # Again, starting directly at Trace Attempt 64: about 1 second.
