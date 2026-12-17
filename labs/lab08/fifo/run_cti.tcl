@@ -4,6 +4,7 @@ elaborate -top fifo
 clock clk
 reset rst
 
-# count == 7 with no valid entry (unreachable); one push makes the FIFO full
-# with a single valid entry.
-prove -property {*a_full} -sst 1
+# A 2-cycle trace: a_full holds in cycle 1 and fails in cycle 2. Cycle 1
+# cannot be reached from reset: for example, count == 7 with no valid entry,
+# then one push makes the FIFO full with a single valid entry.
+prove -property {*a_full} -sst 2
