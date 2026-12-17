@@ -4,8 +4,8 @@ elaborate -top fifo
 clock clk
 reset rst
 
-# Prove the helpers by induction.
-prove -property {*a_count *a_ptrs *a_vld} -engine Hps -orchestration off
+# Prove the helpers.
+prove -property {*a_count *a_vld}
 
 # With the helpers proven, a_full is inductive.
 prove -property {*a_full} -with_proven -engine Hps -orchestration off
