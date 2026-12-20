@@ -1,6 +1,7 @@
 # Proving a_done on the full design.
 analyze -sv09 job.v
-elaborate -top job
+# -bbox_mod keeps Jasper from black-boxing the 64-bit % in job.v.
+elaborate -top job -bbox_mod 1000
 clock clk
 reset rst
 
