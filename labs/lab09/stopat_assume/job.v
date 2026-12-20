@@ -27,6 +27,22 @@ always @(posedge clk)
     left <= left - 4'd1;
   end
 
+// For a_exact: the length computed for the current job, and the cycles
+// it was busy so far.
+reg [3:0] needed, elapsed;
+always @(posedge clk)
+  if (rst) begin
+    needed <= 4'd0; elapsed <= 4'd0;
+  end
+  else if (!busy && start) begin
+    needed <= cycles_needed; elapsed <= 4'd0;
+  end
+  else if (busy)
+    elapsed <= elapsed + 4'd1;
+
+// A job is busy for exactly the number of cycles computed for it.
+a_exact: assert property (@(posedge clk) $fell(busy) |-> elapsed == needed);
+
 // A job ends within 5 cycles.
 a_done: assert property (@(posedge clk) $rose(busy) |-> ##[1:5] !busy);
 endmodule
