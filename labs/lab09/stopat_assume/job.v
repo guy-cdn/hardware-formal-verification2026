@@ -2,15 +2,16 @@
 // computes how many cycles the job takes; the unit is then busy for
 // that many cycles.
 module job(clk, rst, start, x, busy);
+parameter W = 16;
 input            clk, rst, start;
-input     [31:0] x;
+input    [W-1:0] x;
 output reg       busy;
 
-// The complex part: a 32-bit multiplier, then a remainder.
+// The complex part: a multiplier, then a remainder.
 // A square mod 7 is always 0, 1, 2 or 4, so a job takes 1, 2, 3 or 5
 // cycles.
-wire [63:0] square        = x * x;
-wire  [3:0] cycles_needed = square % 7 + 1;
+wire [2*W-1:0] square        = x * x;
+wire     [3:0] cycles_needed = square % 7 + 1;
 
 // The cycles left of the current job.
 reg [3:0] left;

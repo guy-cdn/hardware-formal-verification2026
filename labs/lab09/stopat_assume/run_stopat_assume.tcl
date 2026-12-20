@@ -7,6 +7,7 @@ reset rst
 
 stopat cycles_needed
 
+# Both assumptions are proven in run_prove_assumptions.tcl.
 # The real function computes only 1, 2, 3 or 5. The assumptions also
 # allow 4: looser than the function is sound, tighter is not.
 assume -name needed_min {cycles_needed >= 1}
