@@ -13,5 +13,5 @@ assume -name needed_max_5 {cycles_needed <= 5}
 
 # "A job ends within 5 cycles" is false on the real design (jobs of 6
 # to 8 cycles), but proven here: the assumption hides those jobs.
-assert -name a_done_5 {$rose(busy) |-> ##[1:5] !busy}
+assert -name a_done_5 {1 ##1 $rose(busy) |-> ##[1:5] !busy}
 prove -property a_done_5

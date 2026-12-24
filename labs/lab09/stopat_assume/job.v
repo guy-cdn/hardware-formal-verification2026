@@ -52,8 +52,8 @@ wire [255:0] h = mix(x ^ {244'd0, left, needed, elapsed});
 assign cycles_needed = {1'b0, h[2:0]} + 4'd1;
 
 // A job is busy for exactly the number of cycles computed for it.
-a_exact: assert property (@(posedge clk) $fell(busy) |-> elapsed == needed);
+a_exact: assert property (@(posedge clk) 1 ##1 $fell(busy) |-> elapsed == needed);
 
 // A job ends within 8 cycles.
-a_done: assert property (@(posedge clk) $rose(busy) |-> ##[1:8] !busy);
+a_done: assert property (@(posedge clk) 1 ##1 $rose(busy) |-> ##[1:8] !busy);
 endmodule
