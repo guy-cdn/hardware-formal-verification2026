@@ -14,5 +14,5 @@ abstract -init_value count
 # run of the real design is still a run here.
 assume -bound 1 {count <= 8'd128 && count[6:0] == wptr - rptr}
 
-# Fast.
-prove -property fifo.ast -engine M
+# Fast (2 s).
+prove -property fifo.ast -engine M -orch off
