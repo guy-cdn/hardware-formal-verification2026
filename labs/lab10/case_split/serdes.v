@@ -6,7 +6,7 @@
 //   0: as is, 1: bytes reversed, 2: halves swapped, 3: bytes swapped
 //   in pairs. The deserializer undoes the same order (each order is
 //   its own inverse).
-module serdes #(parameter W = 32)
+module serdes #(parameter W = 64)
   (input clk, input rst, input [1:0] mode,
    input in_valid, input [W-1:0] in_data, output in_ready,
    output reg out_valid, output reg [W-1:0] out_data);

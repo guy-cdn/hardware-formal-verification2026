@@ -1,6 +1,6 @@
 // End-to-end check: every word delivered is the word that was sent.
 // The environment sets mode once: it never changes after reset.
-module sd_check #(parameter W = 32)
+module sd_check #(parameter W = 64)
   (input clk, input rst, input [1:0] mode,
    input in_valid, input [W-1:0] in_data, input in_ready,
    input out_valid, input [W-1:0] out_data);
