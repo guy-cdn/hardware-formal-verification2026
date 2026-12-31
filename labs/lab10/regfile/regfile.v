@@ -10,7 +10,7 @@
 // itself never checks whether it is full: it relies on the credits.
 // A read returns the newest queued write to the register, if there is
 // one, and otherwise the register itself.
-module regfile #(parameter N = 8, W = 32, A = 3, D = 2, R = 16)
+module regfile #(parameter N = 8, W = 32, A = 3, D = 2, R = 40)
   (input clk, input rst,
    input we, input [A-1:0] waddr, input [W-1:0] wdata, output wready,
    input stall,
