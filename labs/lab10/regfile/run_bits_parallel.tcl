@@ -2,4 +2,4 @@
 set SPLIT 1
 source setup.tcl
 set_proofgrid_manager on
-prove -property {*g_bit*} -engine N -per_property_time_limit 0 -per_engine_max_jobs 32
+prove -property {*g_bit*} -engine $ENGINE -per_property_time_limit 0 -per_engine_max_jobs 32
