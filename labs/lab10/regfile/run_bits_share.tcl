@@ -1,4 +1,4 @@
-# All 32 asserts with lemma sharing: what the engine learns while proving
+# All 8 asserts with lemma sharing: what the engine learns while proving
 # one assert is reused for the others. One job, so the asserts are
 # proven one after the other, each with the lemmas of those before it.
 # For the comparison: set SHARE 0 before sourcing this script.

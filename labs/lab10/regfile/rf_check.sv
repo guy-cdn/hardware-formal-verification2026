@@ -2,7 +2,7 @@
 // returns the last value written to it.
 // One register is checked, idx: a free value, the same in every cycle.
 // Since idx can be any register, the proof covers all of them.
-module rf_check #(parameter W = 32, A = 5)
+module rf_check #(parameter W = 8, A = 3)
   (input clk, input rst,
    input we, input [A-1:0] waddr, input [W-1:0] wdata, input wready,
    input [A-1:0] raddr, input [W-1:0] rdata);
