@@ -4,6 +4,6 @@
 set SPLIT 0
 source setup.tcl
 set cases {}
-for {set k 1} {$k < 32} {incr k} { lappend cases "chk.idx == 5'd$k" }
+for {set k 1} {$k < 8} {incr k} { lappend cases "chk.idx == 3'd$k" }
 assert -name complete [join $cases " || "]
 prove -property {*complete}
