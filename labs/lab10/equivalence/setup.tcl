@@ -9,7 +9,7 @@ if {$DEFINE eq ""} {
 } else {
   analyze -sv09 +define+$DEFINE $TOP.sv
 }
-elaborate -top $TOP -disable_auto_bbox
+elaborate -top $TOP -disable_auto_bbox -no_preconditions
 clock clk
 reset -none
 set_prove_orchestration off
