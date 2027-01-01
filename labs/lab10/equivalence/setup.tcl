@@ -1,5 +1,5 @@
 # Common setup for the property equivalence checks. Before sourcing:
-# set TOP (eq1, eq2 or eq3) and DEFINE (a define, or "" for none).
+# set TOP (eq1 or eq2) and DEFINE (a define, or "" for none).
 # The eq modules have no logic and no reset signal (every signal but
 # the clock is a free input), so we tell the tool there is no reset
 # with reset -none.

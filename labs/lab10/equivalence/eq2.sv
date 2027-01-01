@@ -1,18 +1,23 @@
-// Example 2: one property against three.
-module eq2(input clk, input A, input B, input C);
-  property P1; @(posedge clk) A ##1 B ##2 C;  endproperty
-  property P2; @(posedge clk) A;              endproperty
-  property P3; @(posedge clk) 1 ##1 B;        endproperty
-  property P4; @(posedge clk) 1 ##3 C;        endproperty
-`ifdef CHECK_P1
-  u2: assume property (P2);
-  u3: assume property (P3);
-  u4: assume property (P4);
-  a1: assert property (P1);
+// Example 2: the consistency check of the register file, as one assert
+// and as 8 asserts, one per bit.
+module eq2(input clk, input [2:0] raddr, input [2:0] idx,
+           input [7:0] rdata, input [7:0] shadow);
+  property whole;
+    @(posedge clk) raddr == idx |-> rdata == shadow;
+  endproperty
+  property one_bit(int i);
+    @(posedge clk) raddr == idx |-> rdata[i] == shadow[i];
+  endproperty
+  genvar i;
+`ifdef CHECK_WHOLE
+  for (i = 0; i < 8; i = i + 1) begin : g_bit
+    u: assume property (one_bit(i));
+  end
+  a: assert property (whole);
 `else
-  u1: assume property (P1);
-  a2: assert property (P2);
-  a3: assert property (P3);
-  a4: assert property (P4);
+  u: assume property (whole);
+  for (i = 0; i < 8; i = i + 1) begin : g_bit
+    a: assert property (one_bit(i));
+  end
 `endif
 endmodule
